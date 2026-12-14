@@ -2,39 +2,32 @@
 const express = require("express");
 const router = express.Router();
 
-const Alumni = require("../models/Alumni");
+const {
+  registerAlumni,
+  getAllAlumni,
+  getAlumniById,
+  createAlumni,
+  getAllRegistrations,
+  approveAlumni,
+  rejectAlumni,
+  updateAlumni,
+  deleteAlumni
+} = require("../controllers/AlumniController");
 
-// GET all alumni
-router.get("/", async (req, res) => {
-    try {
+// Public routes
+router.post("/register", registerAlumni);
+router.get("/", getAllAlumni);
+router.get("/:id", getAlumniById);
 
-        const alumni = await Alumni.find()
-            .select("NAME COMPANY Position")
-            .lean();
+// Administrative routes
+// requireAdmin will be connected to real authentication next.
+const requireAdmin = require("../middleware/requireAdmin");
 
-        const formattedAlumni = alumni.map((person) => ({
-            _id: person._id,
-            name: person["NAME"],
-            company: person["COMPANY"] || null,
-            designation: person["Position"] || null,
-            passingYear: 2020
-        }));
-
-        res.status(200).json({
-            success: true,
-            count: formattedAlumni.length,
-            data: formattedAlumni
-        });
-
-    } catch (error) {
-
-        res.status(500).json({
-            success: false,
-            message: "Failed to fetch alumni",
-            error: error.message
-        });
-
-    }
-});
+router.post("/admin", requireAdmin, createAlumni);
+router.get("/admin/registrations", requireAdmin, getAllRegistrations);
+router.patch("/admin/:id/approve", requireAdmin, approveAlumni);
+router.patch("/admin/:id/reject", requireAdmin, rejectAlumni);
+router.put("/admin/:id", requireAdmin, updateAlumni);
+router.delete("/admin/:id", requireAdmin, deleteAlumni);
 
 module.exports = router;
