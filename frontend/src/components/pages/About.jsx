@@ -127,15 +127,7 @@ export default function About({ onNavigate }) {
               alt="Department building"
               className="h-56 w-full rounded-xl border border-white/20 object-cover shadow-xl sm:h-72"
             />
-            <div className="absolute inset-x-3 bottom-3 rounded-lg bg-[#0b2945]/90 p-4 backdrop-blur-sm">
-              <p className="text-xs font-medium uppercase tracking-widest text-blue-200">
-                Our Institution
-              </p>
-              <p className="mt-1 text-sm font-bold leading-6 text-white">
-                Dr. B. R. Ambedkar National Institute of Technology,
-                Jalandhar
-              </p>
-            </div>
+           
           </div>
         </div>
       </section>
