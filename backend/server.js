@@ -17,15 +17,27 @@ app.use(express.json());
 
 // Home route
 app.get("/", (req, res) => {
-    res.send("ICE Portal Backend is Running!");
+  res.send("ICE Portal Backend is Running!");
 });
 
 // Health check
 app.get("/api/health", (req, res) => {
-    res.json({
-        success: true,
-        message: "Backend server is working properly"
-    });
+  res.json({
+    success: true,
+    message: "Backend server is working properly"
+  });
+});
+
+// Portal route
+app.get("/api/portal", (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome to Portal Website Backend",
+    data: {
+      website: "Portal",
+      status: "Active"
+    }
+  });
 });
 
 // Alumni routes
@@ -38,16 +50,16 @@ app.use("/api/mentorship", mentorshipRoutes);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-    try {
-        await connectDB();
+  try {
+    await connectDB();
 
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
-        });
-    } catch (error) {
-        console.error("Server startup failed:", error.message);
-        process.exit(1);
-    }
+    app.listen(PORT, () => {
+      console.log(`Server running at http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
 };
 
 startServer();

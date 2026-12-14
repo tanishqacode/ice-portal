@@ -15,8 +15,42 @@ import MentorshipRequest from "./MentorshipRequest";
 const API_URL = "http://localhost:5000/api/alumni";
 
 export default function Alumni() {
-  const [selectedBatch, setSelectedBatch] = useState("All");
-  const [search, setSearch] = useState("");
+  // Draft filter inputs
+  const [nameInput, setNameInput] = useState("");
+  const [batchInput, setBatchInput] = useState("");
+  const [courseInput, setCourseInput] = useState("");
+  const [companyInput, setCompanyInput] = useState("");
+
+  // Applied filters (triggered only on "Apply Filters")
+  const [appliedFilters, setAppliedFilters] = useState({
+    name: "",
+    batch: "",
+    course: "",
+    company: ""
+  });
+
+  const handleApplyFilters = (e) => {
+    e.preventDefault();
+    setAppliedFilters({
+      name: nameInput.trim(),
+      batch: batchInput,
+      course: courseInput,
+      company: companyInput
+    });
+  };
+
+  const handleReset = () => {
+    setNameInput("");
+    setBatchInput("");
+    setCourseInput("");
+    setCompanyInput("");
+    setAppliedFilters({
+      name: "",
+      batch: "",
+      course: "",
+      company: ""
+    });
+  };
 
   // Existing mentor data remains unchanged
   const mentors = useMemo(
@@ -124,17 +158,20 @@ export default function Alumni() {
             </h2>
           </div>
 
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            Learn from our alumni. Connect with mentors who have volunteered
-            to guide students in academics, careers and research.
-          </p>
-        </div>
+          <div className="alumni-count-badge">
+            Showing {filteredAlumni.length} {filteredAlumni.length === 1 ? "Alumnus" : "Alumni"}
+          </div>
+        </header>
 
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {mentors.map((mentor) => (
-            <article
-              key={mentor.id}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
+        {/* Filter Section */}
+        <form className="filter-card" onSubmit={handleApplyFilters}>
+          <div className="filter-card-header">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#123b62]">
@@ -181,11 +218,32 @@ export default function Alumni() {
                 </div>
               )}
 
-              <a
-                href={mentor.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-[#123b62] hover:text-[#b0802d]"
+          <div className="filter-grid">
+            {/* Filter 1: Name */}
+            <div className="filter-field">
+              <label htmlFor="alumni-name" className="filter-label">
+                Name
+              </label>
+              <input
+                id="alumni-name"
+                type="text"
+                className="filter-control"
+                placeholder="Search by alumni name..."
+                value={nameInput}
+                onChange={(e) => setNameInput(e.target.value)}
+              />
+            </div>
+
+            {/* Filter 2: Batch (2024 to 2019) */}
+            <div className="filter-field">
+              <label htmlFor="alumni-batch" className="filter-label">
+                Batch
+              </label>
+              <select
+                id="alumni-batch"
+                className="filter-control"
+                value={batchInput}
+                onChange={(e) => setBatchInput(e.target.value)}
               >
                 LinkedIn Profile
                 <ExternalLink size={15} />
@@ -230,6 +288,7 @@ export default function Alumni() {
               className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
             />
           </div>
+        </form>
 
           {/* Batch Filter */}
           <div className="relative w-full sm:w-56">
